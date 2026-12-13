@@ -16,6 +16,7 @@ import OriginDetail from './screens/OriginDetail'
 import Onboarding, { ONBOARDED_KEY } from './screens/Onboarding'
 import { usePersistentState } from './lib/usePersistentState'
 import NotFound from './screens/NotFound'
+import { V60RecipeDetail, V60RecipeList } from './screens/V60Recipes'
 
 function CalculatorRoute() {
   const { methodId } = useParams()
@@ -62,6 +63,8 @@ export default function App() {
       <Route path="/pengenalan" element={<Onboarding />} />
       <Route path="/seduh/:methodId" element={<CalculatorRoute />} />
       <Route path="/seduh/:methodId/timer" element={<TimerRoute />} />
+      <Route path="/v60-resep" element={<V60RecipeList />} />
+      <Route path="/v60-resep/:recipeId" element={<V60RecipeDetail />} />
       <Route path="/gilingan" element={<GrindGuide />} />
       <Route path="/resep" element={<RecipeList />} />
       <Route path="/resep/baru" element={<NewRecipeRoute />} />
