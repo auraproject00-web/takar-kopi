@@ -15,7 +15,7 @@ describe('V60 recipe guide', () => {
     for (const recipe of V60_RECIPES) {
       const targets = recipe.steps.filter((step) => step.targetG !== undefined).map((step) => step.targetG!)
       expect(targets.at(-1)).toBe(recipe.water)
-      expect(targets.every((target, index) => index === 0 || target > targets[index - 1])).toBe(true)
+      expect(targets.every((target, index) => index === 0 || target > (targets[index - 1] ?? Number.NEGATIVE_INFINITY))).toBe(true)
     }
   })
 
