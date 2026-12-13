@@ -190,6 +190,11 @@ export default function Calculator({ method }: { method: BrewMethod }) {
     <Screen>
       <BackHeader to="/" title={t(method.nameKey)} />
       <div className="flex flex-col gap-3.5 px-5">
+        {method.id === 'v60' && (
+          <Link to="/v60-resep" className="flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface text-sm font-semibold text-accent no-underline">
+            V60 Recipe Guide · 5 brew profiles
+          </Link>
+        )}
         {tempC !== null && <BeanPicker method={method} />}
         <Segmented<CalcMode>
           label={t('calc.mode.label')}
